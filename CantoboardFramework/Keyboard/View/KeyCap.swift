@@ -75,7 +75,7 @@ enum KeyCapType {
 enum ContextualKey: Equatable, ExpressibleByStringLiteral {
     case symbol
     case extraSymbol
-    case url
+    case padKeyboardType(KeyboardType)
     case character(String)
     
     public init(stringLiteral value: String) {
@@ -349,12 +349,16 @@ indirect enum KeyCap: Equatable, ExpressibleByStringLiteral {
         }
     }
     
-    var buttonLeftHint: String? {
+    var rawButtonHints: KeyCapHints? {
         switch self {
-        case .character(_, let hints, _), .rime(_, let hints, _), .cangjie(_, let hints, _, _): return hints?.leftHint
-        case .toggleInputMode(_, _, _, let hasHint): return hasHint ? SessionState.main.lastCharForm.caption : nil
+        case .character(_, let hints, _), .rime(_, let hints, _), .cangjie(_, let hints, _, _): return hints
+        case .toggleInputMode(_, _, _, let hasHint) where hasHint: return KeyCapHints(leftHint: SessionState.main.lastCharForm.caption)
         default: return nil
         }
+    }
+    
+    var buttonLeftHint: String? {
+        rawButtonHints?.leftHint
     }
     
     var buttonRightHint: String? {
@@ -367,10 +371,7 @@ indirect enum KeyCap: Equatable, ExpressibleByStringLiteral {
     }
     
     var buttonBottomHint: String? {
-        switch self {
-        case .character(_, let hints, _), .rime(_, let hints, _), .cangjie(_, let hints, _, _): return hints?.bottomHint
-        default: return nil
-        }
+        rawButtonHints?.bottomHint
     }
     
     var barHint: String? {
@@ -540,6 +541,9 @@ indirect enum KeyCap: Equatable, ExpressibleByStringLiteral {
         case .character(",", KeyCapHints(rightHint: "符"), _): return "." // Contextual sym key in English mode
         case .character("，", KeyCapHints(rightHint: "符"), _): return "。" // Contextual sym key in Chinese mode
         case .character(".", KeyCapHints(rightHint: "/"), _): return nil // Contextual sym key in url mode
+        case .character(".com", nil, _?): return "." + SessionState.main.localDomain // Contextual sym key in url mode in iPad
+        case .rime(.delimiter, KeyCapHints(rightHint: ".com"), _?): return ".com" // Contextual sym key when composing in url mode in iPad
+        case .rime(.delimiter, _?, let keyCaps?): return keyCaps.lazy.compactMap(\.character).first?.map(String.init) // Contextual sym key when composing
         case .toggleInputMode(_, _, _, _): return KeyCap.getToggleCharForm().buttonText
         default: return self.buttonText
         }

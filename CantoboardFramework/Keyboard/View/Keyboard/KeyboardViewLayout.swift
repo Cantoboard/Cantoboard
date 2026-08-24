@@ -34,20 +34,21 @@ class CommonContextualKeys {
         switch key {
         case .symbol:
             let toogleCharFormKeyCap = shouldShowToggleChar ? KeyCap.getToggleCharForm() : nil
-            let toogleCharFormKeyCapList = toogleCharFormKeyCap != nil ? [toogleCharFormKeyCap!] : []
+            let toogleCharFormKeyCapList = toogleCharFormKeyCap.map { [$0] } ?? []
             let leftHint = shouldShowToggleChar ? SessionState.main.lastCharForm.caption : nil
-            let keyHint = KeyCapHints(leftHint: leftHint, rightHint: "符")
-            switch keyboardState.keyboardContextualType {
-            case .chinese: return .character("，", keyHint, toogleCharFormKeyCapList + ["，", "。", "？", "！", "、", ".", ",", KeyCap(rime: .sym)])
-            case .english: return .character(",", keyHint, toogleCharFormKeyCapList + [",", ".", "?", "!", "。", "，", KeyCap(rime: .sym)])
-            case .rime: return .rime(.delimiter, keyHint, toogleCharFormKeyCapList + [KeyCap(rime: .delimiter), ".", ",", "?", "!"])
-            case .url:
-                var children: [KeyCap] = toogleCharFormKeyCapList + ["/", ".", ".com", ".net", ".org", ".edu"]
-                if (keyboardState.isComposing) {
-                    children.append(KeyCap(rime: .delimiter))
+            let keyCap: KeyCap = {
+                switch keyboardState.keyboardContextualType {
+                case .chinese: return .character("，", KeyCapHints(leftHint: leftHint, rightHint: "符"), toogleCharFormKeyCapList + ["，", "。", "？", "！", "、", ".", ",", KeyCap(rime: .sym)])
+                case .english: return .character(",", KeyCapHints(leftHint: leftHint, rightHint: "符"), toogleCharFormKeyCapList + [",", ".", "?", "!", "。", "，", KeyCap(rime: .sym)])
+                case .url: return .character(".", KeyCapHints(leftHint: leftHint, rightHint: "/"), toogleCharFormKeyCapList + ["/", ".", ".com", ".net", ".org", ".edu"])
                 }
-                return .character(".", KeyCapHints(leftHint: leftHint, rightHint: "/"), children)
+            }()
+            if keyboardState.shouldDisplayRimeDelimiterKey {
+                var childrenKeyCaps = keyCap.childrenKeyCaps
+                childrenKeyCaps.insert(KeyCap(rime: .delimiter), at: shouldShowToggleChar ? 1 : 0)
+                return .rime(.delimiter, keyCap.rawButtonHints, childrenKeyCaps)
             }
+            return keyCap
         case .extraSymbol:
             switch keyboardState.keyboardType {
             case .alphabetic: return keyboardState.keyboardContextualType.halfWidthSymbol ? "." : "。"
@@ -55,9 +56,18 @@ class CommonContextualKeys {
             }
         case ",": return keyboardState.keyboardContextualType.halfWidthSymbol ? "," : "，"
         case ".": return keyboardState.keyboardContextualType.halfWidthSymbol ? "." : "。"
-        case .url: // For iPads
-            let domains = [".net", ".org", ".edu", ".com", String("." + SessionState.main.localDomain), ".hk", ".tw", ".mo", ".cn", ".uk", ".jp"].unique()
-            return .character(".com", nil, domains.map{ .character($0, nil, nil) })
+        case .padKeyboardType(let type):
+            switch keyboardState.keyboardContextualType {
+            case .url:
+                let domains = [".com", "." + SessionState.main.localDomain, ".hk", ".tw", ".mo", ".cn", ".uk", ".jp", ".kr", ".net", ".edu", ".org"].unique()
+                var childrenKeyCaps = domains.map(KeyCap.init(_:))
+                if keyboardState.shouldDisplayRimeDelimiterKey {
+                    childrenKeyCaps.insert(KeyCap(rime: .delimiter), at: 0)
+                    return .rime(.delimiter, KeyCapHints(rightHint: ".com"), childrenKeyCaps)
+                }
+                return .character(".com", nil, childrenKeyCaps)
+            default: return keyboardState.shouldDisplayRimeDelimiterKey ? KeyCap(rime: .delimiter) : .keyboardType(type)
+            }
         default: return nil
         }
     }
