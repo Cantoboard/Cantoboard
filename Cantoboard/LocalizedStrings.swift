@@ -25,6 +25,8 @@ class LocalizedStrings {
     static let numKeyRow = localizedString("inputMethodSettings.numKeyRow")
     static let longPressSymbolKeys = localizedString("inputMethodSettings.longPressSymbolKeys")
     static let longPressSymbolKeys_description = localizedString("inputMethodSettings.longPressSymbolKeys.description")
+    static let smartFullStop = localizedString("inputMethodSettings.smartFullStop")
+    static let smartFullStop_description = localizedString("inputMethodSettings.smartFullStop.description")
     static let audioFeedback = localizedString("inputMethodSettings.audioFeedback")
     static let tapHapticFeedback = localizedString("inputMethodSettings.tapHapticFeedback")
     static let candidateFontSize = localizedString("inputMethodSettings.candidateFontSize")
@@ -55,8 +57,6 @@ class LocalizedStrings {
     static let padLeftSysKey_keyboardType = localizedString("padSettings.leftSysKey.keyboardType")
     
     static let mixedInputSettings = localizedString("mixedInputSettings")
-    static let smartSpace = localizedString("mixedInputSettings.smartSpace")
-    static let smartSpace_description = localizedString("mixedInputSettings.smartSpace.description")
     static let smartSymbolShapeDefault = localizedString("mixedInputSettings.smartSymbolShapeDefault")
     static let smartSymbolShapeDefault_half = localizedString("mixedInputSettings.smartSymbolShapeDefault.half")
     static let smartSymbolShapeDefault_full = localizedString("mixedInputSettings.smartSymbolShapeDefault.full")

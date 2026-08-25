@@ -129,7 +129,7 @@ public struct Settings: Codable, Equatable {
     private static let defaultMixedModeEnabled: Bool = true
     private static let defaultAutoCapEnabled: Bool = false
     private static let defaultEnglishAutoCorrectEnabled: Bool = false
-    private static let defaultSmartEnglishSpaceEnabled: Bool = true
+    private static let defaultSmartFullStopEnabled: Bool = false
     private static let defaultCandidateFontSize: CandidateFontSize = .normal
     private static let defaultCandidateSelectMode: CandidateSelectMode = .expandDownward
     private static let defaultSymbolShape: SymbolShape = .smart
@@ -152,7 +152,7 @@ public struct Settings: Codable, Equatable {
     private static let defaultPredictiveTextOffensiveWord: Bool = false
     private static let defaultFullPadCandidateBar: Bool = true
     private static let defaultPadLeftSysKeyAsKeyboardType: Bool = false
-    private static let defaultShowBottomLeftSwitchLangButton: Bool = true
+    private static let defaultShowBottomLeftSwitchLangButton: Bool = false
     private static let defaultShowEmojiKey: Bool = true
     private static let defaultCangjieVersion: CangjieVersion = .cangjie3
     private static let defaultCangjieKeyCapMode: CangjieKeyCapMode = .cangjieRoot
@@ -162,7 +162,7 @@ public struct Settings: Codable, Equatable {
     public var isMixedModeEnabled: Bool
     public var isAutoCapEnabled: Bool
     public var isEnglishAutoCorrectEnabled: Bool
-    public var isSmartEnglishSpaceEnabled: Bool
+    public var isSmartFullStopEnabled: Bool
     public var candidateFontSize: CandidateFontSize
     public var candidateSelectMode: CandidateSelectMode
     public var symbolShape: SymbolShape
@@ -203,7 +203,7 @@ public struct Settings: Codable, Equatable {
         isMixedModeEnabled = Self.defaultMixedModeEnabled
         isAutoCapEnabled = Self.defaultAutoCapEnabled
         isEnglishAutoCorrectEnabled = Self.defaultEnglishAutoCorrectEnabled
-        isSmartEnglishSpaceEnabled = Self.defaultSmartEnglishSpaceEnabled
+        isSmartFullStopEnabled = Self.defaultSmartFullStopEnabled
         candidateFontSize = Self.defaultCandidateFontSize
         candidateSelectMode = Self.defaultCandidateSelectMode
         symbolShape = Self.defaultSymbolShape
@@ -239,7 +239,7 @@ public struct Settings: Codable, Equatable {
         self.isMixedModeEnabled = try container.decodeIfPresent(Bool.self, forKey: .isMixedModeEnabled) ?? Settings.defaultMixedModeEnabled
         self.isAutoCapEnabled = try container.decodeIfPresent(Bool.self, forKey: .isAutoCapEnabled) ?? Settings.defaultAutoCapEnabled
         self.isEnglishAutoCorrectEnabled = try container.decodeIfPresent(Bool.self, forKey: .isEnglishAutoCorrectEnabled) ?? Settings.defaultEnglishAutoCorrectEnabled
-        self.isSmartEnglishSpaceEnabled = try container.decodeIfPresent(Bool.self, forKey: .isSmartEnglishSpaceEnabled) ?? Settings.defaultSmartEnglishSpaceEnabled
+        self.isSmartFullStopEnabled = try container.decodeIfPresent(Bool.self, forKey: .isSmartFullStopEnabled) ?? Settings.defaultSmartFullStopEnabled
         self.candidateFontSize = try container.decodeIfPresent(CandidateFontSize.self, forKey: .candidateFontSize) ?? Settings.defaultCandidateFontSize
         self.candidateSelectMode = try container.decodeIfPresent(CandidateSelectMode.self, forKey: .candidateSelectMode) ?? Settings.defaultCandidateSelectMode
         self.symbolShape = try container.decodeIfPresent(SymbolShape.self, forKey: .symbolShape) ?? Settings.defaultSymbolShape

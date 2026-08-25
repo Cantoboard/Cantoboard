@@ -20,10 +20,12 @@
 
 "inputMethodSettings" = "輸入法設定";
 "inputMethodSettings.mixedMode" = "顯示英文候選詞";
-"inputMethodSettings.mixedMode.description" = "關閉後鍵盤就唔會識別同顯示英文候選詞。";
+"inputMethodSettings.mixedMode.description" = "同時識別同列出中英文候選詞。";
 "inputMethodSettings.numKeyRow" = "數字鍵列";
 "inputMethodSettings.longPressSymbolKeys" = "長撳選擇符號或數字";
 "inputMethodSettings.longPressSymbolKeys.description" = "開咗呢個選項，就會多咗啲符號或者數字顯示喺每粒字母鍵嘅右上角，長撳可以輸入。";
+"inputMethodSettings.smartFullStop" = "句號快捷鍵";
+"inputMethodSettings.smartFullStop.description" = "打字之後撳兩下空白鍵，快速輸入句號。";
 "inputMethodSettings.audioFeedback" = "按鍵聲音";
 "inputMethodSettings.tapHapticFeedback" = "按鍵震動（需要完整取用權限）";
 "inputMethodSettings.candidateFontSize" = "候選詞大小";
@@ -48,8 +50,6 @@
 "inputMethodSettings.enableSystemLexicon" = "iOS 文字替代";
 
 "mixedInputSettings" = "粵英混合輸入設定";
-"mixedInputSettings.smartSpace" = "智能英文空格";
-"mixedInputSettings.smartSpace.description" = "喺混合模式打完英文字後，自動輸入空格。喺自動輸入嘅空格後面打中文，會自動剷除智能空格。";
 "mixedInputSettings.smartSymbolShapeDefault" = "預設標點符號";
 "mixedInputSettings.smartSymbolShapeDefault.half" = "半形";
 "mixedInputSettings.smartSymbolShapeDefault.full" = "全形";
@@ -122,7 +122,7 @@ vxq: 撳一下 v/x/q 輸入 1/2/3 聲；
 "englishInputSettings" = "英文輸入設定";
 "englishInputSettings.autoCap" = "自動大階";
 "englishInputSettings.autoCorrect" = "英文自動更正";
-"englishInputSettings.autoCorrect.description" = "關閉後，空格唔會自動揀第一個候選詞。";
+"englishInputSettings.autoCorrect.description" = "喺英文輸入法，撳空格自動取代啱啱打咗嘅詞語做第一個候選詞。";
 "englishInputSettings.shouldShowEnglishExactMatch" = "顯示一致候選詞";
 "englishInputSettings.englishLocale" = "英文詞典";
 "englishInputSettings.englishLocale.au" = "澳洲";
