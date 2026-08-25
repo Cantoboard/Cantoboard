@@ -26,6 +26,8 @@
 "inputMethodSettings.longPressSymbolKeys.description" = "開咗呢個選項，就會多咗啲符號或者數字顯示喺每粒字母鍵嘅右上角，長撳可以輸入。";
 "inputMethodSettings.smartFullStop" = "句號快捷鍵";
 "inputMethodSettings.smartFullStop.description" = "打字之後撳兩下空白鍵，快速輸入句號。";
+"inputMethodSettings.smartQuote" = "智能引號";
+"inputMethodSettings.smartQuote.description" = "開咗之後，撳「’」或者「”」鍵會按情況輸入左引號或者右引號；閂咗之後就會輸入直引號（' 或 \"）。你亦可以隨時長撳按鍵選擇引號款式。";
 "inputMethodSettings.audioFeedback" = "按鍵聲音";
 "inputMethodSettings.tapHapticFeedback" = "按鍵震動（需要完整取用權限）";
 "inputMethodSettings.candidateFontSize" = "候選詞大小";

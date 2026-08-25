@@ -199,6 +199,8 @@ extension Settings {
                                  LocalizedStrings.longPressSymbolKeys_description),
             Switch(LocalizedStrings.smartFullStop, \.isSmartFullStopEnabled,
                    LocalizedStrings.smartFullStop_description, "Guide8-1"),
+            Switch(LocalizedStrings.smartQuote, \.isSmartQuoteEnabled,
+                   LocalizedStrings.smartQuote_description),
             Switch(LocalizedStrings.audioFeedback, \.isAudioFeedbackEnabled),
             isPad ? nil : Switch(LocalizedStrings.tapHapticFeedback, \.isTapHapticFeedbackEnabled),
             Segment(LocalizedStrings.candidateFontSize, \.candidateFontSize, [

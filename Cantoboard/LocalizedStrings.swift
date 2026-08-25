@@ -27,6 +27,8 @@ class LocalizedStrings {
     static let longPressSymbolKeys_description = localizedString("inputMethodSettings.longPressSymbolKeys.description")
     static let smartFullStop = localizedString("inputMethodSettings.smartFullStop")
     static let smartFullStop_description = localizedString("inputMethodSettings.smartFullStop.description")
+    static let smartQuote = localizedString("inputMethodSettings.smartQuote")
+    static let smartQuote_description = localizedString("inputMethodSettings.smartQuote.description")
     static let audioFeedback = localizedString("inputMethodSettings.audioFeedback")
     static let tapHapticFeedback = localizedString("inputMethodSettings.tapHapticFeedback")
     static let candidateFontSize = localizedString("inputMethodSettings.candidateFontSize")

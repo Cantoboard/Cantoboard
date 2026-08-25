@@ -130,6 +130,7 @@ public struct Settings: Codable, Equatable {
     private static let defaultAutoCapEnabled: Bool = false
     private static let defaultEnglishAutoCorrectEnabled: Bool = false
     private static let defaultSmartFullStopEnabled: Bool = false
+    private static let defaultSmartQuoteEnabled: Bool = true
     private static let defaultCandidateFontSize: CandidateFontSize = .normal
     private static let defaultCandidateSelectMode: CandidateSelectMode = .expandDownward
     private static let defaultSymbolShape: SymbolShape = .smart
@@ -163,6 +164,7 @@ public struct Settings: Codable, Equatable {
     public var isAutoCapEnabled: Bool
     public var isEnglishAutoCorrectEnabled: Bool
     public var isSmartFullStopEnabled: Bool
+    public var isSmartQuoteEnabled: Bool
     public var candidateFontSize: CandidateFontSize
     public var candidateSelectMode: CandidateSelectMode
     public var symbolShape: SymbolShape
@@ -204,6 +206,7 @@ public struct Settings: Codable, Equatable {
         isAutoCapEnabled = Self.defaultAutoCapEnabled
         isEnglishAutoCorrectEnabled = Self.defaultEnglishAutoCorrectEnabled
         isSmartFullStopEnabled = Self.defaultSmartFullStopEnabled
+        isSmartQuoteEnabled = Self.defaultSmartQuoteEnabled
         candidateFontSize = Self.defaultCandidateFontSize
         candidateSelectMode = Self.defaultCandidateSelectMode
         symbolShape = Self.defaultSymbolShape
@@ -240,6 +243,7 @@ public struct Settings: Codable, Equatable {
         self.isAutoCapEnabled = try container.decodeIfPresent(Bool.self, forKey: .isAutoCapEnabled) ?? Settings.defaultAutoCapEnabled
         self.isEnglishAutoCorrectEnabled = try container.decodeIfPresent(Bool.self, forKey: .isEnglishAutoCorrectEnabled) ?? Settings.defaultEnglishAutoCorrectEnabled
         self.isSmartFullStopEnabled = try container.decodeIfPresent(Bool.self, forKey: .isSmartFullStopEnabled) ?? Settings.defaultSmartFullStopEnabled
+        self.isSmartQuoteEnabled = try container.decodeIfPresent(Bool.self, forKey: .isSmartQuoteEnabled) ?? Settings.defaultSmartQuoteEnabled
         self.candidateFontSize = try container.decodeIfPresent(CandidateFontSize.self, forKey: .candidateFontSize) ?? Settings.defaultCandidateFontSize
         self.candidateSelectMode = try container.decodeIfPresent(CandidateSelectMode.self, forKey: .candidateSelectMode) ?? Settings.defaultCandidateSelectMode
         self.symbolShape = try container.decodeIfPresent(SymbolShape.self, forKey: .symbolShape) ?? Settings.defaultSymbolShape
