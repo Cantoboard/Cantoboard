@@ -922,10 +922,12 @@ class InputController: NSObject {
             return false
         }
         
-        if hasInsertedAutoSpace && last2CharsInDoc.last?.isWhitespace ?? false {
+        if hasInsertedAutoSpace,
+           last2CharsInDoc.last?.isWhitespace ?? false,
+           let firstInsertedCharacter = textBeingInserted.first {
             // Remove leading smart space if:
             // English" "(中/.)
-            if (last2CharsInDoc.first?.isEnglishLetterOrDigit ?? false) && !textBeingInserted.first!.isEnglishLetterOrDigit ||
+            if (last2CharsInDoc.first?.isEnglishLetterOrDigit ?? false) && !firstInsertedCharacter.isEnglishLetterOrDigit ||
                 textBeingInserted == "\n" {
                 // For some reason deleteBackward() does nothing unless it's wrapped in an main async block.
                 // TODO Remove this.
@@ -948,11 +950,13 @@ class InputController: NSObject {
         let lastSpaceIndex = documentContextBeforeInput.lastIndex(where: { $0.isWhitespace })
         let lastDotIndex = documentContextBeforeInput.lastIndex(of: ".")
         
-        guard lastDotIndex == nil ||
-              // Scan the text before input from the end, if we hit a dot before hitting a space, do not insert smart space.
-              lastSpaceIndex != nil && documentContextBeforeInput.distance(from: lastDotIndex!, to: lastSpaceIndex!) >= 0 else {
-            // DDLogInfo("Guessing user is typing url \(textDocumentProxy.documentContextBeforeInput)")
-            return false
+        if let lastDotIndex {
+            // Scan the text before input from the end, if we hit a dot before hitting a space, do not insert smart space.
+            guard let lastSpaceIndex,
+                  documentContextBeforeInput.distance(from: lastDotIndex, to: lastSpaceIndex) >= 0 else {
+                // DDLogInfo("Guessing user is typing url \(textDocumentProxy.documentContextBeforeInput)")
+                return false
+            }
         }
         
         

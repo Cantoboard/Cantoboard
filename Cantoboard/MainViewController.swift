@@ -177,7 +177,9 @@ class CellImage {
     private static let configuration = UIImage.SymbolConfiguration(pointSize: 20)
     private static let bundle = Bundle(for: CellImage.self)
     private static func imageAssets(_ key: String) -> UIImage {
-        UIImage(systemName: key, withConfiguration: configuration) ?? UIImage(named: key, in: bundle, with: configuration)!
+        UIImage(systemName: key, withConfiguration: configuration) ??
+            UIImage(named: key, in: bundle, with: configuration) ??
+            UIImage()
     }
     
     static let settings = imageAssets("gearshape")
