@@ -18,10 +18,6 @@ private var correctorConfig = """
 extension RimeApi {
     private static var _shared: RimeApi?
     private static var listener = RimeApiListener()
-    static var stateChangeCallbacks: [RimeApiListener.StateChangeBlock] {
-        get { listener.stateChangeCallbacks }
-        set { listener.stateChangeCallbacks = newValue }
-    }
     
     /// Add a state change callback and return a token for removal
     static func addStateChangeCallback(_ callback: @escaping RimeApiListener.StateChangeBlock) -> RimeApiListener.CallbackToken {

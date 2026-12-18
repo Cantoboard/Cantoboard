@@ -40,8 +40,8 @@ class UserDictionary {
             dict.put(key, value: "\(freq),\(wordSet.joined(separator: ","))")
         } else {
             dict.put(key, value: "1,\(word)")
-            return
         }
+        EnglishInputEngine.invalidateDictionaryLookupCache(for: word)
     }
     
     func unlearn(word: String) -> Bool {
@@ -58,6 +58,7 @@ class UserDictionary {
                 } else {
                     dict.put(key, value: "\(freq),\(wordSet.joined(separator: ","))")
                 }
+                EnglishInputEngine.invalidateDictionaryLookupCache(for: word)
                 return true
             }
         }

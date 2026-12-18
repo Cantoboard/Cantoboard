@@ -101,6 +101,10 @@ class EnglishInputEngine: InputEngine {
     private static var dictionaryLookupCache: [String: Set<String>] = [:]
     private static let maxCacheSize = 50
     
+    static func invalidateDictionaryLookupCache(for word: String) {
+        dictionaryLookupCache.removeValue(forKey: word.lowercased())
+    }
+    
     private var inputTextBuffer = InputTextBuffer()
     var textBeforeInput, textAfterInput: String?
     // HACK FIXME Remove this. We should not override the text for auto correction. But to show and preselect the auto correct candidate.
