@@ -496,8 +496,9 @@ class InputEngineCandidateSource: CandidateSource {
         switch candidatePath.source {
         case .rime: _ = inputController?.inputEngine.unlearnRimeCandidate(candidatePath.index)
         case .english:
-            if let word = getCandidate(indexPath: indexPath) {
-                _ = EnglishInputEngine.userDictionary.unlearn(word: word)
+            if let word = getCandidate(indexPath: indexPath),
+               EnglishInputEngine.userDictionary.unlearn(word: word) {
+                inputController?.inputEngine.updateEnglishCandidates()
             }
         }
         resetCandidates()
