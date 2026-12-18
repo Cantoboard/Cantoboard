@@ -345,8 +345,9 @@ class InputEngineCandidateSource: CandidateSource {
             let headerWithoutTone = header.prefix(header.count - 1)
             guard sections.filter({ $0.starts(with: headerWithoutTone) }).count == 1 else { continue }
             
+            guard let firstCharacter = header.first else { continue }
             headersToRemove.insert(header)
-            let newHeader = String(header.first!)
+            let newHeader = String(firstCharacter)
             if !candidateGroupByRomanization.keys.contains(newHeader) {
                 candidateGroupByRomanization[newHeader] = []
                 sections.append(newHeader)
