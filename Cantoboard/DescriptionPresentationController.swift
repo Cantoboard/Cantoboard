@@ -27,13 +27,12 @@ class DescriptionPresentationController: UIPresentationController {
         
         presentedController.view.layoutIfNeeded()
         
-        var height = presentedController.view.safeAreaInsets.top +
-            presentedController.navigationBar.bounds.height +
-            DescriptionViewController.paddingBetweenTitleAndDescription +
-            DescriptionViewController.stackViewInset.top +
-            descriptionViewController.stackView.bounds.height +
-            DescriptionViewController.stackViewInset.bottom +
-            presentedController.view.safeAreaInsets.bottom
+        let navigationBarHeight = presentedController.navigationBar.convert(presentedController.navigationBar.bounds, to: presentedController.view).maxY
+        let stackViewInset = DescriptionViewController.stackViewInset
+        let stackViewWidth = bounds.width - stackViewInset.left - stackViewInset.right
+        let stackViewHeight = descriptionViewController.stackViewHeight(fitting: max(0, stackViewWidth))
+        
+        var height = navigationBarHeight + stackViewInset.top + stackViewHeight + stackViewInset.bottom
         
         height = min(height, containerView.bounds.height)
         return CGRect(x: 0, y: bounds.height - height, width: bounds.width, height: height)

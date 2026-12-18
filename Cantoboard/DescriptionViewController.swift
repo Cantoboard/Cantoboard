@@ -10,14 +10,18 @@ import AVFoundation
 import AVKit
 
 class DescriptionViewController: UIViewController {
-    static let videoAspectRatio: CGFloat = 374 / 298
-    static let stackViewInset = UIEdgeInsets(top: 10, left: 0, bottom: 15, right: 0)
-    static let paddingBetweenTitleAndDescription: CGFloat = 10
+    static let stackViewInset = UIEdgeInsets(top: 10, left: 20, bottom: 20, right: 20)
     
-    var option: Option!
-    var stackView: UIStackView!
-    var playerView: UIView?
-    var playerLooper: AVPlayerLooper?
+    private static let videoAspectRatio: CGFloat = 374 / 298
+    private static let stackSpacing: CGFloat = 20
+    private static let videoMaximumHeight: CGFloat = 400
+    
+    private var option: Option!
+    private var stackView: UIStackView!
+    private var descriptionLabel: UILabel!
+    private var playerView: UIView?
+    private var playerLooper: AVPlayerLooper?
+    private var stackViewTopConstraint: NSLayoutConstraint?
     
     convenience init(option: Option) {
         self.init()
@@ -66,27 +70,31 @@ class DescriptionViewController: UIViewController {
             playerView?.translatesAutoresizingMaskIntoConstraints = false
         }
         
-        let label = UILabel()
-        label.attributedText = option.description?.toHKAttributedString
-        label.font = .preferredFont(forTextStyle: .body)
-        label.numberOfLines = 0
-        label.translatesAutoresizingMaskIntoConstraints = false
+        descriptionLabel = UILabel()
+        descriptionLabel.attributedText = option.description?.toHKAttributedString
+        descriptionLabel.font = .preferredFont(forTextStyle: .body)
+        descriptionLabel.numberOfLines = 0
+        descriptionLabel.translatesAutoresizingMaskIntoConstraints = false
         
-        stackView = UIStackView(arrangedSubviews: [playerView, label].compactMap { $0 })
+        stackView = UIStackView(arrangedSubviews: [playerView, descriptionLabel].compactMap { $0 })
         stackView.translatesAutoresizingMaskIntoConstraints = false
         stackView.axis = .vertical
         stackView.alignment = .center
-        stackView.spacing = 20
+        stackView.spacing = Self.stackSpacing
         view.addSubview(stackView)
         
-        let safeArea = view.safeAreaLayoutGuide
+        if let bottomAnchor = navigationController?.navigationBar.bottomAnchor {
+            stackViewTopConstraint = stackView.topAnchor.constraint(equalTo: bottomAnchor, constant: Self.stackViewInset.top)
+        }
+        
+        // Do not use safeAreaLayoutGuide for y-axis here - it is buggy and will cause label clipping issues even with extra constant paddings
         NSLayoutConstraint.activate([
-            stackView.leadingAnchor.constraint(equalTo: safeArea.leadingAnchor, constant: 20),
-            stackView.trailingAnchor.constraint(equalTo: safeArea.trailingAnchor, constant: -20),
-            stackView.bottomAnchor.constraint(equalTo: safeArea.bottomAnchor, constant: -Self.stackViewInset.bottom),
-            stackView.topAnchor.constraint(greaterThanOrEqualTo: safeArea.topAnchor, constant: Self.stackViewInset.top),
-            label.leadingAnchor.constraint(equalTo: stackView.leadingAnchor),
-            label.trailingAnchor.constraint(equalTo: stackView.trailingAnchor),
+            stackView.bottomAnchor.constraint(equalTo: view.bottomAnchor, constant: -Self.stackViewInset.bottom),
+            stackView.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: Self.stackViewInset.left),
+            stackView.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -Self.stackViewInset.right),
+            
+            descriptionLabel.leadingAnchor.constraint(equalTo: stackView.leadingAnchor),
+            descriptionLabel.trailingAnchor.constraint(equalTo: stackView.trailingAnchor),
         ])
         
         if let playerView = playerView {            
@@ -97,10 +105,27 @@ class DescriptionViewController: UIViewController {
             trailingConstraint.priority = .defaultLow
             
             NSLayoutConstraint.activate([
-                leadingConstraint, trailingConstraint,
-                playerView.widthAnchor.constraint(equalTo: playerView.heightAnchor, multiplier: Self.videoAspectRatio)
+                leadingConstraint,
+                trailingConstraint,
+                playerView.widthAnchor.constraint(equalTo: playerView.heightAnchor, multiplier: Self.videoAspectRatio),
+                playerView.heightAnchor.constraint(lessThanOrEqualToConstant: Self.videoMaximumHeight),
             ])
         }
+    }
+    
+    override func viewDidLayoutSubviews() {
+        stackViewTopConstraint?.isActive = true
+    }
+    
+    func stackViewHeight(fitting width: CGFloat) -> CGFloat {
+        let descriptionHeight = descriptionLabel.sizeThatFits(CGSize(width: width, height: .greatestFiniteMagnitude)).height
+        var height = descriptionHeight
+        
+        if playerView != nil {
+            height += min(width / Self.videoAspectRatio, Self.videoMaximumHeight) + stackView.spacing
+        }
+        
+        return ceil(height)
     }
     
     @objc func dismissDescription() {
